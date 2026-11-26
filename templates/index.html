@@ -1,422 +1,683 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coffee Batch Inspection Log</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coffee Quality Intelligence</title>
+<style>
+:root {
+  --bg:#f5f6f2; --surface:#fff; --ink:#202b25; --muted:#78827b;
+  --green:#245b43; --green2:#347657; --line:#e5e9e4;
+  --red:#b94b43; --amber:#a87520; --shadow:0 5px 22px #1c30200b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#193c2e;color:white;padding:28px 19px;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:48px}
+.logo{width:42px;height:42px;border-radius:13px;background:#d9e9d9;color:#245b43;display:grid;place-items:center;font-size:23px}
+.brand strong{display:block;font-size:16px;letter-spacing:.2px}
+.brand small{color:#b7cabe;font-size:11px}
+.nav-label{font-size:10px;letter-spacing:1.5px;color:#9fb6a8;margin:24px 10px 12px}
+.nav-item{padding:12px 13px;border-radius:9px;color:#d8e5dc;font-size:13px;margin:5px 0}
+.nav-item.active{background:#315e49;color:white;font-weight:600}
+.sidebar-note{margin-top:60px;border-top:1px solid #ffffff25;padding:20px 8px;color:#b7cabe;font-size:11px;line-height:1.7}
+.main{flex:1;min-width:0;padding:30px 38px 50px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}
+.eyebrow{font-size:11px;color:var(--green2);font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
+h1{font-size:27px;margin:7px 0 5px;letter-spacing:-.7px}
+.subtitle{font-size:13px;color:var(--muted)}
+.live{display:flex;align-items:center;gap:8px;background:white;border:1px solid var(--line);padding:10px 13px;border-radius:30px;font-size:11px;color:#52665a}
+.dot{width:8px;height:8px;border-radius:50%;background:#3b9b65}
+.section-title{font-size:15px;font-weight:700;margin:27px 0 14px}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:19px;box-shadow:var(--shadow)}
+.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}
+.stat-icon{width:31px;height:31px;border-radius:9px;background:#edf4ee;display:grid;place-items:center;font-size:15px}
+.stat-number{font-size:29px;font-weight:750;margin-top:14px;letter-spacing:-1px}
+.stat-caption{font-size:11px;color:var(--muted);margin-top:4px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);margin-top:20px}
+.panel-head{padding:19px 21px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.panel-head h2{font-size:15px;margin:0}
+.panel-head p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.primary{border:0;background:var(--green);color:white;padding:10px 15px;border-radius:8px;font-size:12px;font-weight:650}
+.primary:hover{background:var(--green2)}
+.secondary{border:1px solid var(--line);background:white;color:var(--ink);padding:9px 13px;border-radius:8px;font-size:12px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;padding:15px 20px}
+.toolbar input,.toolbar select{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff;font-size:12px;color:var(--ink)}
+.toolbar input{flex:1;min-width:180px}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th{text-align:left;background:#fafbf9;color:#78827b;font-size:10px;letter-spacing:.8px;text-transform:uppercase;padding:13px 17px}
+td{padding:15px 17px;border-top:1px solid var(--line);font-size:12px}
+td strong{font-size:12px}
+.muted{color:var(--muted)}
+.status{display:inline-block;border-radius:30px;padding:6px 9px;font-size:10px;font-weight:700;white-space:nowrap}
+.passed{background:#e6f3e9;color:#287448}
+.review{background:#fff3dc;color:#95691c}
+.failed{background:#fae9e7;color:#ad4941}
+.actions{display:flex;gap:7px}
+.action{border:1px solid var(--line);background:white;border-radius:6px;padding:6px 9px;font-size:10px}
+.action.delete{color:var(--red)}
+.form-panel{padding:20px;display:none}
+.form-panel.open{display:block}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field label{display:block;font-size:11px;font-weight:650;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:11px;font-size:12px;background:white}
+.field textarea{min-height:75px;resize:vertical}
+.full{grid-column:1/-1}
+.form-actions{display:flex;gap:9px;margin-top:17px}
+.message{margin:14px 20px 0;font-size:12px;color:var(--red)}
+.empty{text-align:center;padding:35px;color:var(--muted);font-size:12px}
+.footer{font-size:10px;color:var(--muted);text-align:center;padding:25px}
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f5f1e9;
-            color: #352719;
-            margin: 0;
-            padding: 25px;
-        }
+/* Version 2.1 - Quality Monitoring */
 
-        .container {
-            max-width: 1100px;
-            margin: auto;
-        }
+.nav-item {
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s ease;
+}
 
-        header {
-            background: #493323;
-            color: white;
-            padding: 25px;
-            border-radius: 10px;
-            margin-bottom: 25px;
-        }
+.nav-item:hover {
+  background: #294d3b;
+}
 
-        h1 {
-            margin-top: 0;
-        }
+.page-section {
+  display: none;
+}
 
-        .panel {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            margin-bottom: 25px;
-        }
+.page-section.active {
+  display: block;
+}
 
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-        }
+.monitor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
 
-        label {
-            display: block;
-            margin-bottom: 6px;
-            font-weight: bold;
-        }
+.monitor-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
 
-        input, select, textarea {
-            width: 100%;
-            padding: 11px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
+.monitor-card h2 {
+  font-size: 14px;
+  margin: 0 0 6px;
+}
 
-        textarea {
-            resize: vertical;
-        }
+.monitor-card p {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 0 0 18px;
+}
 
-        button {
-            padding: 10px 16px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            margin: 5px 3px;
-        }
+.chart-row {
+  display: grid;
+  grid-template-columns: 115px 1fr 30px;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0;
+  font-size: 11px;
+}
 
-        .save {
-            background: #493323;
-            color: white;
-        }
+.chart-track {
+  height: 12px;
+  background: #edf0ec;
+  border-radius: 20px;
+  overflow: hidden;
+}
 
-        .cancel {
-            background: #ddd;
-        }
+.chart-fill {
+  height: 100%;
+  border-radius: 20px;
+}
 
-        .edit {
-            background: #d9a441;
-        }
+.chart-fill.passed {
+  background: #34865b;
+}
 
-        .delete {
-            background: #b83b32;
-            color: white;
-        }
+.chart-fill.review {
+  background: #d49a36;
+}
 
-        .table-wrapper {
-            overflow-x: auto;
-        }
+.chart-fill.failed {
+  background: #c75b51;
+}
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 750px;
-        }
+.monitor-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 18px;
+  font-size: 10px;
+  color: var(--muted);
+}
 
-        th, td {
-            padding: 12px;
-            border-bottom: 1px solid #ddd;
-            text-align: left;
-        }
+.monitor-legend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
 
-        th {
-            background: #eee6da;
-        }
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
 
-        #message {
-            margin: 15px 0;
-            font-weight: bold;
-        }
+.insight-box {
+  background: #edf4ee;
+  border-left: 3px solid var(--green2);
+  padding: 14px;
+  border-radius: 7px;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 18px;
+}
 
-        @media (max-width: 650px) {
-            body {
-                padding: 12px;
-            }
+.monitor-message {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 15px;
+}
 
-            .form-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+@media(max-width:900px) {
+  .monitor-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width:900px){.sidebar{width:190px}.main{padding:25px 22px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.sidebar{display:none}.main{padding:22px 14px}.topbar{align-items:flex-start}.stats{gap:9px}.stat{padding:14px}.stat-number{font-size:25px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}h1{font-size:23px}}
+</style>
 </head>
-
 <body>
-<div class="container">
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">☕</div>
+      <div><strong>Coffee Quality</strong><small>INTELLIGENCE PLATFORM</small></div>
+    </div>
+    <div class="nav-label">WORKSPACE</div>
+    <div class="nav-item active" data-page="dashboard">▦ &nbsp; Executive Dashboard</div>
+   <div class="nav-item" data-page="batches">▤ &nbsp; Batch Inspections</div>
+    <div class="nav-label">SYSTEM</div>
+    <div class="nav-item" data-page="monitoring">◉ &nbsp; Quality Monitoring</div>
+    <div class="sidebar-note">
+      <strong>COFFEE QUALITY INTELLIGENCE</strong><br>
+      A traceability and inspection platform for coffee batch operations.
+      <br><br>Version 2.0 · Local environment
+    </div>
+  </aside>
 
-    <header>
-        <h1>Coffee Batch Inspection Log</h1>
-        <p>Record, monitor and manage coffee batch quality inspections.</p>
+  <main class="main">
+ <section class="page-section active" id="dashboardPage">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">Overview / Dashboard</div>
+        <h1>Executive Dashboard</h1>
+        <div class="subtitle">Monitor coffee batch inspections and quality outcomes.</div>
+      </div>
+      <div class="live"><span class="dot"></span> Database connection monitored</div>
     </header>
 
+    <div class="section-title">Quality Overview</div>
+    <section class="stats">
+<div class="stat">
+  <div class="stat-top">Pass rate <span class="stat-icon">%</span></div>
+  <div class="stat-number" id="passRate">—</div>
+  <div class="stat-caption">Overall quality approval rate</div>
+</div>
+      <div class="stat"><div class="stat-top">Total batches <span class="stat-icon">▤</span></div><div class="stat-number" id="totalCount">—</div><div class="stat-caption">Recorded inspections</div></div>
+      <div class="stat"><div class="stat-top">Passed <span class="stat-icon">✓</span></div><div class="stat-number" id="passedCount">—</div><div class="stat-caption">Approved quality status</div></div>
+      <div class="stat"><div class="stat-top">Needs review <span class="stat-icon">◷</span></div><div class="stat-number" id="reviewCount">—</div><div class="stat-caption">Requires further assessment</div></div>
+      <div class="stat"><div class="stat-top">Failed <span class="stat-icon">!</span></div><div class="stat-number" id="failedCount">—</div><div class="stat-caption">Did not pass inspection</div></div>
+    </section>
+    </section>
+    <section class="page-section" id="batchesPage">
     <section class="panel">
-        <h2>Register Coffee Batch</h2>
+      <div class="panel-head">
+        <div><h2>Batch Inspection Records</h2><p>Manage and review your coffee batch inspection data.</p></div>
+        <button class="primary" id="newBatchButton">+ Register New Batch</button>
+      </div>
 
+      <div class="form-panel" id="batchFormPanel">
+        <h2 id="formTitle" style="font-size:15px;margin:0 0 17px">Register a new batch</h2>
         <form id="batchForm">
-
-            <div class="form-grid">
-
-                <div>
-                    <label for="batch_code">Batch Code</label>
-                    <input id="batch_code" maxlength="30" required>
-                </div>
-
-                <div>
-                    <label for="coffee_origin">Coffee Origin</label>
-                    <input id="coffee_origin" maxlength="120" required>
-                </div>
-
-                <div>
-                    <label for="processing_method">Processing Method</label>
-                    <input id="processing_method" maxlength="80"
-                           placeholder="Washed, Natural, Honey..." required>
-                </div>
-
-                <div>
-                    <label for="inspection_date">Inspection Date</label>
-                    <input type="date" id="inspection_date" required>
-                </div>
-
-                <div>
-                    <label for="quality_status">Quality Status</label>
-                    <select id="quality_status" required>
-                        <option value="">Select status</option>
-                        <option value="Passed">Passed</option>
-                        <option value="Needs Review">Needs Review</option>
-                        <option value="Failed">Failed</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label for="notes">Inspection Notes</label>
-                    <textarea id="notes" rows="3"
-                              maxlength="1000"></textarea>
-                </div>
-
-            </div>
-
-            <br>
-
-            <button type="submit" class="save" id="submitButton">
-                Save Inspection
-            </button>
-
-            <button type="button" class="cancel"
-                    id="cancelButton" hidden>
-                Cancel Edit
-            </button>
-
+          <div class="form-grid">
+            <div class="field"><label for="batch_code">Batch code *</label><input id="batch_code" maxlength="30" required placeholder="Example: CB-004"></div>
+            <div class="field"><label for="coffee_origin">Coffee origin *</label><input id="coffee_origin" maxlength="120" required placeholder="Example: West Java, Indonesia"></div>
+            <div class="field"><label for="processing_method">Processing method *</label><input id="processing_method" maxlength="80" required placeholder="Example: Washed, Natural, Honey"></div>
+            <div class="field"><label for="inspection_date">Inspection date *</label><input id="inspection_date" type="date" required></div>
+            <div class="field"><label for="quality_status">Quality status *</label><select id="quality_status" required><option value="">Select status</option><option>Passed</option><option>Needs Review</option><option>Failed</option></select></div>
+            <div class="field full"><label for="notes">Inspection notes</label><textarea id="notes" maxlength="1000" placeholder="Add observations or inspection notes..."></textarea></div>
+          </div>
+          <div class="form-actions">
+            <button class="primary" type="submit" id="saveButton">Save batch</button>
+            <button class="secondary" type="button" id="cancelButton">Cancel</button>
+          </div>
+          <div class="message" id="formMessage"></div>
         </form>
+      </div>
 
-        <div id="message" role="status" aria-live="polite"></div>
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="Search batch code, origin or method...">
+        <select id="statusFilter">
+          <option value="">All quality statuses</option>
+          <option value="Passed">Passed</option>
+          <option value="Needs Review">Needs Review</option>
+          <option value="Failed">Failed</option>
+        </select>
+        <button class="secondary" id="refreshButton">↻ Refresh</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Batch code</th><th>Origin</th><th>Processing</th><th>Inspection date</th><th>Quality status</th><th>Notes</th><th>Actions</th></tr></thead>
+          <tbody id="batchTable"><tr><td colspan="7" class="empty">Loading inspection records...</td></tr></tbody>
+        </table>
+      </div>
+      <div class="message" id="tableMessage"></div>
     </section>
+   </section>
+    <!-- Version 2.1 - Quality Monitoring Page -->
+    <section class="page-section" id="monitoringPage">
 
-    <section class="panel">
-        <h2>Inspection Records</h2>
-
-        <button type="button" class="cancel" onclick="loadBatches()">
-            Refresh Records
-        </button>
-
-        <div class="table-wrapper">
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Batch Code</th>
-                        <th>Origin</th>
-                        <th>Processing</th>
-                        <th>Date</th>
-                        <th>Status</th>
-                        <th>Notes</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-
-                <tbody id="batchTable">
-                    <tr>
-                        <td colspan="8">Loading records...</td>
-                    </tr>
-                </tbody>
-            </table>
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">Analytics / Quality Intelligence</div>
+          <h1>Quality Monitoring</h1>
+          <div class="subtitle">Analyze coffee quality performance across origins and processing methods.</div>
         </div>
+        <button class="secondary" id="refreshMonitoringButton">Refresh Analytics</button>
+      </header>
+
+      <div class="section-title">Quality Distribution</div>
+
+      <div class="monitor-grid">
+
+        <div class="monitor-card">
+          <h2>Inspection Outcomes</h2>
+          <p>Distribution of recorded quality statuses.</p>
+          <div id="distributionChart"></div>
+        </div>
+
+        <div class="monitor-card">
+          <h2>Quality by Coffee Origin</h2>
+          <p>Compare inspection outcomes across coffee origins.</p>
+          <div id="originChart"></div>
+        </div>
+
+        <div class="monitor-card">
+          <h2>Quality by Processing Method</h2>
+          <p>Compare outcomes across processing methods.</p>
+          <div id="methodChart"></div>
+        </div>
+
+        <div class="monitor-card">
+          <h2>Inspection Trends</h2>
+          <p>Track inspection outcomes over time.</p>
+          <div id="trendChart"></div>
+        </div>
+
+      </div>
+
+      <div class="monitor-card" style="margin-top:20px">
+        <h2>Quality Performance Insights</h2>
+        <p>Observations generated from the inspection database.</p>
+        <div id="qualityInsights"></div>
+      </div>
+
+      <div class="monitor-message" id="monitoringMessage"></div>
+
     </section>
 
+    <div class="footer">Coffee Quality Intelligence · Batch traceability and inspection management</div>
+  </main>
 </div>
 
 <script>
-    const form = document.getElementById("batchForm");
-    const table = document.getElementById("batchTable");
-    const message = document.getElementById("message");
-    const submitButton = document.getElementById("submitButton");
-    const cancelButton = document.getElementById("cancelButton");
+const API = "/api/batches";
+let batches = [];
+let editingId = null;
 
-    let editingId = null;
+const $ = id => document.getElementById(id);
 
-    function showMessage(text, isError = false) {
-        message.textContent = text;
-        message.style.color = isError ? "red" : "green";
-    }
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[char]);
+}
+// Version 2.1 - Page Navigation
 
-    function escapeHTML(value) {
-        return String(value ?? "").replace(/[&<>"']/g, char => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        })[char]);
-    }
+document.querySelectorAll(".nav-item[data-page]").forEach(item => {
+  item.addEventListener("click", () => {
+    const page = item.dataset.page;
 
-    async function loadBatches() {
-        try {
-            const response = await fetch("/api/batches");
-
-            if (!response.ok) {
-                throw new Error("Could not retrieve records");
-            }
-
-            const batches = await response.json();
-
-            table.innerHTML = "";
-
-            if (batches.length === 0) {
-                table.innerHTML =
-                    '<tr><td colspan="8">No inspection records yet.</td></tr>';
-                return;
-            }
-
-            batches.forEach(batch => {
-                const row = document.createElement("tr");
-
-                row.innerHTML = `
-                    <td>${batch.id}</td>
-                    <td>${escapeHTML(batch.batch_code)}</td>
-                    <td>${escapeHTML(batch.coffee_origin)}</td>
-                    <td>${escapeHTML(batch.processing_method)}</td>
-                    <td>${escapeHTML(batch.inspection_date)}</td>
-                    <td>${escapeHTML(batch.quality_status)}</td>
-                    <td>${escapeHTML(batch.notes)}</td>
-                    <td>
-                        <button class="edit"
-                            onclick="editBatch(${batch.id})">
-                            Edit
-                        </button>
-
-                        <button class="delete"
-                            onclick="deleteBatch(${batch.id})">
-                            Delete
-                        </button>
-                    </td>
-                `;
-
-                table.appendChild(row);
-            });
-
-        } catch (error) {
-            showMessage(error.message, true);
-        }
-    }
-
-    form.addEventListener("submit", async function(event) {
-        event.preventDefault();
-
-        const data = {
-            batch_code: document.getElementById("batch_code").value,
-            coffee_origin: document.getElementById("coffee_origin").value,
-            processing_method: document.getElementById("processing_method").value,
-            inspection_date: document.getElementById("inspection_date").value,
-            quality_status: document.getElementById("quality_status").value,
-            notes: document.getElementById("notes").value
-        };
-
-        const url = editingId
-            ? `/api/batches/${editingId}`
-            : "/api/batches";
-
-        const method = editingId ? "PUT" : "POST";
-
-        try {
-            const response = await fetch(url, {
-                method: method,
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(data)
-            });
-
-            const result = await response.json();
-
-            if (!response.ok) {
-                throw new Error(result.error || "Operation failed");
-            }
-
-            showMessage(result.message || "Record saved successfully");
-
-            resetForm();
-            await loadBatches();
-
-        } catch (error) {
-            showMessage(error.message, true);
-        }
+    document.querySelectorAll(".nav-item[data-page]").forEach(nav => {
+      nav.classList.remove("active");
     });
 
-    async function editBatch(id) {
-        try {
-            const response = await fetch("/api/batches");
+    document.querySelectorAll(".page-section").forEach(section => {
+      section.classList.remove("active");
+    });
 
-            if (!response.ok) {
-                throw new Error("Could not retrieve records");
-            }
+    item.classList.add("active");
 
-            const batches = await response.json();
-            const batch = batches.find(item => item.id === id);
+    const targetPage = $(page + "Page");
 
-            if (!batch) {
-                throw new Error("Batch not found");
-            }
+    if (targetPage) {
+      targetPage.classList.add("active");
+    }
+  });
+});
 
-            editingId = id;
+function statusClass(status) {
+  if (status === "Passed") return "passed";
+  if (status === "Failed") return "failed";
+  return "review";
+}
 
-            document.getElementById("batch_code").value = batch.batch_code;
-            document.getElementById("coffee_origin").value = batch.coffee_origin;
-            document.getElementById("processing_method").value = batch.processing_method;
-            document.getElementById("inspection_date").value = batch.inspection_date;
-            document.getElementById("quality_status").value = batch.quality_status;
-            document.getElementById("notes").value = batch.notes || "";
+function updateDashboard() {
+  $("totalCount").textContent = batches.length;
+  $("passedCount").textContent = batches.filter(b => b.quality_status === "Passed").length;
+  $("reviewCount").textContent = batches.filter(b => b.quality_status === "Needs Review").length;
+  $("failedCount").textContent = batches.filter(b => b.quality_status === "Failed").length;
+}
+async function loadAnalytics() {
+  try {
+    const response = await fetch("/api/analytics");
 
-            submitButton.textContent = "Update Inspection";
-            cancelButton.hidden = false;
-
-            window.scrollTo({ top: 0, behavior: "smooth" });
-
-        } catch (error) {
-            showMessage(error.message, true);
-        }
+    if (!response.ok) {
+      throw new Error("Could not retrieve dashboard analytics.");
     }
 
-    async function deleteBatch(id) {
-        if (!confirm("Are you sure you want to delete this record?")) {
-            return;
-        }
+    const data = await response.json();
 
-        try {
-            const response = await fetch(`/api/batches/${id}`, {
-                method: "DELETE"
-            });
+    $("passRate").textContent = `${Number(data.pass_rate).toFixed(2)}%`;
 
-            const result = await response.json();
+  } catch (error) {
+    $("passRate").textContent = "—";
+    console.error(error);
+  }
+}
 
-            if (!response.ok) {
-                throw new Error(result.error || "Could not delete record");
-            }
+function renderBatches() {
+  const search = $("searchInput").value.trim().toLowerCase();
+  const status = $("statusFilter").value;
 
-            showMessage(result.message);
-            await loadBatches();
+  const filtered = batches.filter(b => {
+    const searchable = [b.batch_code, b.coffee_origin, b.processing_method, b.notes].join(" ").toLowerCase();
+    return searchable.includes(search) && (!status || b.quality_status === status);
+  });
 
-        } catch (error) {
-            showMessage(error.message, true);
-        }
+  if (!filtered.length) {
+    $("batchTable").innerHTML = '<tr><td colspan="7" class="empty">No matching inspection records found.</td></tr>';
+    return;
+  }
+
+  $("batchTable").innerHTML = filtered.map(b => `
+    <tr>
+      <td><strong>${escapeHTML(b.batch_code)}</strong><br><span class="muted">ID: ${escapeHTML(b.id)}</span></td>
+      <td>${escapeHTML(b.coffee_origin)}</td>
+      <td>${escapeHTML(b.processing_method)}</td>
+      <td>${escapeHTML(b.inspection_date)}</td>
+      <td><span class="status ${statusClass(b.quality_status)}">${escapeHTML(b.quality_status)}</span></td>
+      <td>${escapeHTML(b.notes || "—")}</td>
+      <td><div class="actions">
+        <button class="action" data-edit="${Number(b.id)}">Edit</button>
+        <button class="action delete" data-delete="${Number(b.id)}">Delete</button>
+      </div></td>
+    </tr>
+  `).join("");
+}
+
+// Version 2.1 - Quality Monitoring Analytics
+
+async function loadQualityMonitoring() {
+  const message = $("monitoringMessage");
+  message.textContent = "Loading quality analytics...";
+
+  try {
+    const response = await fetch("/api/quality-monitoring");
+
+    if (!response.ok) {
+      throw new Error("Could not load analytics.");
     }
 
-    function resetForm() {
-        form.reset();
-        editingId = null;
-        submitButton.textContent = "Save Inspection";
-        cancelButton.hidden = true;
+    const data = await response.json();
+
+    function renderRows(containerId, rows, labelKey) {
+      const container = $(containerId);
+
+      if (!rows.length) {
+        container.innerHTML = "<p>No inspection data available.</p>";
+        return;
+      }
+
+      const max = Math.max(
+        1,
+        ...rows.flatMap(row => [
+          row.passed,
+          row.needs_review,
+          row.failed
+        ])
+      );
+
+      container.innerHTML = rows.map(row => {
+        return [
+          ["Passed", row.passed, "passed"],
+          ["Needs Review", row.needs_review, "review"],
+          ["Failed", row.failed, "failed"]
+        ].map(([label, count, status]) => `
+          <div class="chart-row">
+            <span>${escapeHTML(row[labelKey])} - ${label}</span>
+            <div class="chart-track">
+              <div class="chart-fill ${status}"
+                style="width:${(count / max) * 100}%">
+              </div>
+            </div>
+            <strong>${count}</strong>
+          </div>
+        `).join("");
+      }).join("");
     }
 
-    cancelButton.addEventListener("click", resetForm);
+    const total = data.distribution.reduce(
+      (sum, row) => sum + row.count, 0
+    );
 
-    loadBatches();
+    $("distributionChart").innerHTML =
+      data.distribution.map(row => {
+        const status = row.status === "Passed"
+          ? "passed"
+          : row.status === "Failed" ? "failed" : "review";
+
+        const percentage = total
+          ? (row.count / total) * 100
+          : 0;
+
+        return `
+          <div class="chart-row">
+            <span>${escapeHTML(row.status)}</span>
+            <div class="chart-track">
+              <div class="chart-fill ${status}"
+                style="width:${percentage}%">
+              </div>
+            </div>
+            <strong>${row.count}</strong>
+          </div>
+        `;
+      }).join("");
+
+    renderRows("originChart", data.by_origin, "origin");
+    renderRows("methodChart", data.by_method, "method");
+    renderRows("trendChart", data.trends, "date");
+
+    const passed = data.distribution.find(
+      row => row.status === "Passed"
+    )?.count || 0;
+
+    const failed = data.distribution.find(
+      row => row.status === "Failed"
+    )?.count || 0;
+
+    const review = data.distribution.find(
+      row => row.status === "Needs Review"
+    )?.count || 0;
+
+    const passRate = total
+      ? ((passed / total) * 100).toFixed(1)
+      : "0.0";
+
+    $("qualityInsights").innerHTML = `
+      <div class="insight-box">
+        <strong>Total inspections:</strong> ${total}<br>
+        <strong>Pass rate:</strong> ${passRate}%<br>
+        <strong>Passed:</strong> ${passed}<br>
+        <strong>Needs Review:</strong> ${review}<br>
+        <strong>Failed:</strong> ${failed}
+      </div>
+    `;
+
+    message.textContent = "Analytics updated successfully.";
+
+  } catch (error) {
+    console.error(error);
+    message.textContent =
+      "Unable to load quality monitoring data.";
+  }
+}
+async function loadBatches() {
+  $("tableMessage").textContent = "";
+  $("batchTable").innerHTML = '<tr><td colspan="7" class="empty">Loading inspection records...</td></tr>';
+
+  try {
+    const response = await fetch(API);
+    if (!response.ok) throw new Error("Could not retrieve inspection records.");
+    const data = await response.json();
+    if (!Array.isArray(data)) throw new Error(data.error || "Unexpected API response.");
+    batches = data;
+    updateDashboard();
+    loadAnalytics();
+    renderBatches();
+  } catch (error) {
+    $("batchTable").innerHTML = '<tr><td colspan="7" class="empty">Unable to load records. Check that the application and database are running.</td></tr>';
+    $("tableMessage").textContent = error.message;
+  }
+}
+
+function openForm(batch = null) {
+  editingId = batch ? batch.id : null;
+  $("batchForm").reset();
+  $("formMessage").textContent = "";
+  $("formTitle").textContent = batch ? "Edit inspection record" : "Register a new batch";
+  $("saveButton").textContent = batch ? "Update batch" : "Save batch";
+  $("batchFormPanel").classList.add("open");
+
+  if (batch) {
+    $("batch_code").value = batch.batch_code || "";
+    $("coffee_origin").value = batch.coffee_origin || "";
+    $("processing_method").value = batch.processing_method || "";
+    $("inspection_date").value = batch.inspection_date || "";
+    $("quality_status").value = batch.quality_status || "";
+    $("notes").value = batch.notes || "";
+  } else {
+    $("inspection_date").value = new Date().toISOString().slice(0, 10);
+  }
+  $("batchFormPanel").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function closeForm() {
+  $("batchFormPanel").classList.remove("open");
+  $("batchForm").reset();
+  $("formMessage").textContent = "";
+  editingId = null;
+}
+
+$("newBatchButton").addEventListener("click", () => openForm());
+$("cancelButton").addEventListener("click", closeForm);
+$("refreshButton").addEventListener("click", loadBatches);
+$("searchInput").addEventListener("input", renderBatches);
+$("statusFilter").addEventListener("change", renderBatches);
+
+$("batchTable").addEventListener("click", async event => {
+  const editButton = event.target.closest("[data-edit]");
+  const deleteButton = event.target.closest("[data-delete]");
+
+  if (editButton) {
+    const batch = batches.find(b => Number(b.id) === Number(editButton.dataset.edit));
+    if (batch) openForm(batch);
+  }
+
+  if (deleteButton) {
+    const id = Number(deleteButton.dataset.delete);
+    const batch = batches.find(b => Number(b.id) === id);
+    if (!batch || !confirm(`Delete batch ${batch.batch_code}? This cannot be undone.`)) return;
+
+    try {
+      const response = await fetch(`${API}/${id}`, {method:"DELETE"});
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "Could not delete batch.");
+      await loadBatches();
+    } catch (error) {
+      $("tableMessage").textContent = error.message;
+    }
+  }
+});
+
+$("batchForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  $("formMessage").textContent = "";
+
+  const payload = {
+    batch_code: $("batch_code").value.trim(),
+    coffee_origin: $("coffee_origin").value.trim(),
+    processing_method: $("processing_method").value.trim(),
+    inspection_date: $("inspection_date").value,
+    quality_status: $("quality_status").value,
+    notes: $("notes").value.trim()
+  };
+
+  const isEditing = editingId !== null;
+  const url = isEditing ? `${API}/${editingId}` : API;
+
+  $("saveButton").disabled = true;
+  $("saveButton").textContent = isEditing ? "Updating..." : "Saving...";
+
+  try {
+    const response = await fetch(url, {
+      method: isEditing ? "PUT" : "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify(payload)
+    });
+
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || "Could not save the inspection record.");
+
+    closeForm();
+    await loadBatches();
+  } catch (error) {
+    $("formMessage").textContent = error.message;
+  } finally {
+    $("saveButton").disabled = false;
+    $("saveButton").textContent = editingId !== null ? "Update batch" : "Save batch";
+  }
+});
+
+loadBatches();
 </script>
-
 </body>
 </html>

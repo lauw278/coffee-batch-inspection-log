@@ -57,41 +57,209 @@ def health():
         }), 503
 
 
+
 # Retrieve all coffee inspection records
 @app.get("/api/batches")
 def get_batches():
     try:
         with get_db_connection() as conn:
             rows = conn.execute("""
-                SELECT id, batch_code, coffee_origin,
-                       processing_method, inspection_date,
-                       quality_status, notes, created_at
+                SELECT
+                    id,
+                    batch_code,
+                    coffee_origin,
+                    processing_method,
+                    inspection_date,
+                    quality_status,
+                    notes
                 FROM coffee_batches
                 ORDER BY id DESC
             """).fetchall()
 
-        batches = [
-            {
+        batches = []
+
+        for row in rows:
+            batches.append({
                 "id": row[0],
                 "batch_code": row[1],
                 "coffee_origin": row[2],
                 "processing_method": row[3],
                 "inspection_date": row[4].isoformat(),
                 "quality_status": row[5],
-                "notes": row[6],
-                "created_at": row[7].isoformat()
-            }
-            for row in rows
-        ]
+                "notes": row[6] or ""
+            })
 
         return jsonify(batches), 200
 
     except Exception:
-        app.logger.exception("Could not retrieve batches")
-        return jsonify({"error": "Could not retrieve records"}), 500
+        app.logger.exception("Could not retrieve inspection records")
+        return jsonify({
+            "error": "Could not retrieve inspection records"
+        }), 500
 
+
+# Dashboard analytics
+
+@app.get("/api/analytics")
+def get_analytics():
+    try:
+        with get_db_connection() as conn:
+            row = conn.execute("""
+                SELECT
+                    COUNT(*) AS total_batches,
+                    COUNT(*) FILTER (
+                        WHERE quality_status = 'Passed'
+                    ) AS passed,
+                    COUNT(*) FILTER (
+                        WHERE quality_status = 'Needs Review'
+                    ) AS needs_review,
+                    COUNT(*) FILTER (
+                        WHERE quality_status = 'Failed'
+                    ) AS failed
+                FROM coffee_batches
+            """).fetchone()
+
+        total = row[0]
+        passed = row[1]
+        needs_review = row[2]
+        failed = row[3]
+
+        pass_rate = (
+            round((passed / total) * 100, 2)
+            if total > 0 else 0
+        )
+
+        return jsonify({
+            "total_batches": total,
+            "passed": passed,
+            "needs_review": needs_review,
+            "failed": failed,
+            "pass_rate": pass_rate
+        }), 200
+
+    except Exception:
+        app.logger.exception("Could not retrieve analytics")
+        return jsonify({
+            "error": "Could not retrieve analytics"
+        }), 500
 
 # Register a new coffee inspection record
+
+# Quality monitoring analytics
+
+@app.get("/api/quality-monitoring")
+def get_quality_monitoring():
+    try:
+        with get_db_connection() as conn:
+
+            # Quality distribution
+            distribution_rows = conn.execute("""
+                SELECT quality_status, COUNT(*)
+                FROM coffee_batches
+                GROUP BY quality_status
+                ORDER BY quality_status
+            """).fetchall()
+
+            # Quality results by coffee origin
+            origin_rows = conn.execute("""
+                SELECT
+                    coffee_origin,
+                    COUNT(*) FILTER (
+                        WHERE quality_status = 'Passed'
+                    ) AS passed,
+                    COUNT(*) FILTER (
+                        WHERE quality_status = 'Needs Review'
+                    ) AS needs_review,
+                    COUNT(*) FILTER (
+                        WHERE quality_status = 'Failed'
+                    ) AS failed,
+                    COUNT(*) AS total
+                FROM coffee_batches
+                GROUP BY coffee_origin
+                ORDER BY coffee_origin
+            """).fetchall()
+
+            # Quality results by processing method
+            method_rows = conn.execute("""
+                SELECT
+                    processing_method,
+                    COUNT(*) FILTER (
+                        WHERE quality_status = 'Passed'
+                    ) AS passed,
+                    COUNT(*) FILTER (
+                        WHERE quality_status = 'Needs Review'
+                    ) AS needs_review,
+                    COUNT(*) FILTER (
+                        WHERE quality_status = 'Failed'
+                    ) AS failed,
+                    COUNT(*) AS total
+                FROM coffee_batches
+                GROUP BY processing_method
+                ORDER BY processing_method
+            """).fetchall()
+
+            # Inspection outcomes by date
+            trend_rows = conn.execute("""
+                SELECT
+                    inspection_date,
+                    COUNT(*) FILTER (
+                        WHERE quality_status = 'Passed'
+                    ) AS passed,
+                    COUNT(*) FILTER (
+                        WHERE quality_status = 'Needs Review'
+                    ) AS needs_review,
+                    COUNT(*) FILTER (
+                        WHERE quality_status = 'Failed'
+                    ) AS failed,
+                    COUNT(*) AS total
+                FROM coffee_batches
+                GROUP BY inspection_date
+                ORDER BY inspection_date
+            """).fetchall()
+
+        return jsonify({
+            "distribution": [
+                {"status": row[0], "count": row[1]}
+                for row in distribution_rows
+            ],
+            "by_origin": [
+                {
+                    "origin": row[0],
+                    "passed": row[1],
+                    "needs_review": row[2],
+                    "failed": row[3],
+                    "total": row[4]
+                }
+                for row in origin_rows
+            ],
+            "by_method": [
+                {
+                    "method": row[0],
+                    "passed": row[1],
+                    "needs_review": row[2],
+                    "failed": row[3],
+                    "total": row[4]
+                }
+                for row in method_rows
+            ],
+            "trends": [
+                {
+                    "date": row[0].isoformat(),
+                    "passed": row[1],
+                    "needs_review": row[2],
+                    "failed": row[3],
+                    "total": row[4]
+                }
+                for row in trend_rows
+            ]
+        }), 200
+
+    except Exception:
+        app.logger.exception("Could not retrieve quality monitoring data")
+        return jsonify({
+            "error": "Could not retrieve quality monitoring data"
+        }), 500
+
 @app.post("/api/batches")
 def create_batch():
     data = request.get_json(silent=True) or {}
