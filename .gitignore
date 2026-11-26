@@ -219,3 +219,5 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+coffee-batch-backup.dump
+coffee-inventory-backup.dump
