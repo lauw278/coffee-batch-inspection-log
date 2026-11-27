@@ -349,7 +349,8 @@ def create_batch():
 
 
 # Initialize the database when the application starts
-init_db()
+if DATABASE_URL:
+    init_db()
 # Update an existing coffee inspection record
 @app.put("/api/batches/<int:batch_id>")
 def update_batch(batch_id):
