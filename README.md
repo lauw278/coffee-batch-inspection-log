@@ -11,7 +11,7 @@
 
 **GitHub Repository:** https://github.com/lauw278/coffee-batch-inspection-log
 
----
+
 
 ## 1. Project Overview
 
@@ -20,7 +20,13 @@ Coffee Quality Intelligence is a web-based coffee batch inspection and quality m
 The application provides a centralized platform for recording coffee batch information, tracking inspection outcomes, and monitoring quality-related data through a dashboard.
 
 The project demonstrates the integration of backend development, relational database management, frontend development, containerization, and cloud deployment.
+<img width="1883" height="855" alt="batch-records-v2 png" src="https://github.com/user-attachments/assets/4f074c4f-97dc-4800-97e1-880d15ce018e" />
 
+## Project Documentation
+
+For a detailed explanation of the development process, system architecture, database design, backend implementation, Docker configuration, cloud deployment, and testing, please read the technical article below:
+
+**Technical Article:** [Building a Coffee Batch Inspection and Quality Monitoring System with Flask, PostgreSQL, Docker, and Vercel](https://dev.to/matthew_yosea_46eed95200e/designing-a-coffee-batch-inspection-log-with-flaskpostgresqland-docker-12od)
 ## 2. Key Features
 
 - **Batch Inspection Management:** Record and manage coffee batch inspection information.
@@ -32,6 +38,7 @@ The project demonstrates the integration of backend development, relational data
 - **REST API Integration:** Retrieve batch records and analytical information through backend API endpoints.
 - **Persistent Database:** Store inspection records using PostgreSQL.
 - **Cloud Deployment:** Make the application accessible through a publicly available HTTPS deployment.
+<img width="1905" height="930" alt="dashboard-v2 png" src="https://github.com/user-attachments/assets/e8fc6ad1-f80e-4fc4-bbf7-225cbafc1501" />
 
 ## 3. Technology Stack
 
@@ -45,6 +52,7 @@ The project demonstrates the integration of backend development, relational data
 | Deployment Platform | Vercel |
 | Hosted Database | PostgreSQL-compatible cloud database |
 | Version Control | Git and GitHub |
+<img width="1582" height="847" alt="quality-monitoring-v2 png" src="https://github.com/user-attachments/assets/435f4274-339f-4917-89e4-2cc331dff5eb" />
 
 ## 4. System Architecture
 
