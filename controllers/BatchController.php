@@ -32,7 +32,7 @@ class BatchController
 
     private static function isDuplicateKeyError(PDOException $e): bool
     {
-        return $e->getCode() === '23000' && (($e->errorInfo[1] ?? null) === 1062);
+        return $e->getCode() === '23505';
     }
 
     private static function validatePayload(array $data, bool $isUpdate = false): array
@@ -289,9 +289,10 @@ class BatchController
                     notes
                 )
                 VALUES (:batch_code, :coffee_origin, :processing_method, :inspection_date, :quality_status, :notes)
+                RETURNING id
             ");
             $stmt->execute($payload);
-            $newId = (int) $pdo->lastInsertId();
+            $newId = (int) $stmt->fetchColumn();
 
             self::sendJson([
                 'message' => 'Coffee inspection record created',

@@ -26,6 +26,7 @@ function getDbConnection(): PDO
 
     $databaseUrl = getEnvValue('DATABASE_URL');
     $useSsl = strtolower((string) getEnvValue('DB_SSL', 'false')) === 'true';
+    $sslMode = null;
 
     if ($databaseUrl) {
         $parts = parse_url($databaseUrl);
@@ -34,27 +35,48 @@ function getDbConnection(): PDO
         }
 
         $host = $parts['host'] ?? '127.0.0.1';
-        $port = $parts['port'] ?? 3306;
-        $user = isset($parts['user']) ? urldecode($parts['user']) : 'root';
+        $port = $parts['port'] ?? 5432;
+        $user = isset($parts['user']) ? urldecode($parts['user']) : 'postgres';
         $pass = isset($parts['pass']) ? urldecode($parts['pass']) : '';
         $dbname = ltrim($parts['path'] ?? '', '/');
 
         if (!empty($parts['query'])) {
             parse_str($parts['query'], $queryParams);
-            $sslMode = strtolower((string) ($queryParams['sslmode'] ?? $queryParams['ssl-mode'] ?? ''));
-            if (in_array($sslMode, ['require', 'required', 'verify_ca', 'verify_identity', 'true'], true)) {
-                $useSsl = true;
+            $rawSslMode = strtolower((string) ($queryParams['sslmode'] ?? $queryParams['ssl-mode'] ?? ''));
+            if ($rawSslMode !== '') {
+                $sslModeMap = [
+                    'disable' => 'disable',
+                    'allow' => 'allow',
+                    'prefer' => 'prefer',
+                    'require' => 'require',
+                    'required' => 'require',
+                    'verify-ca' => 'verify-ca',
+                    'verify_ca' => 'verify-ca',
+                    'verify-full' => 'verify-full',
+                    'verify_identity' => 'verify-full',
+                    'true' => 'require',
+                ];
+                if (isset($sslModeMap[$rawSslMode])) {
+                    $sslMode = $sslModeMap[$rawSslMode];
+                    $useSsl = $sslMode !== 'disable';
+                }
             }
         }
     } else {
         $host = getEnvValue('DB_HOST', '127.0.0.1');
-        $port = getEnvValue('DB_PORT', '3306');
+        $port = getEnvValue('DB_PORT', '5432');
         $dbname = getEnvValue('DB_NAME', 'coffee_db');
-        $user = getEnvValue('DB_USER', 'root');
+        $user = getEnvValue('DB_USER', 'postgres');
         $pass = getEnvValue('DB_PASS', '') ?? '';
     }
 
-    $dsn = "mysql:host={$host};port={$port};dbname={$dbname};charset=utf8mb4";
+    $dsn = "pgsql:host={$host};port={$port};dbname={$dbname}";
+
+    if ($sslMode !== null) {
+        $dsn .= ";sslmode={$sslMode}";
+    } elseif ($useSsl) {
+        $dsn .= ';sslmode=require';
+    }
 
     $options = [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
@@ -62,16 +84,8 @@ function getDbConnection(): PDO
         PDO::ATTR_EMULATE_PREPARES => false,
     ];
 
-    if ($useSsl) {
-        $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
-        if (file_exists('/etc/ssl/certs/ca-certificates.crt')) {
-            $options[PDO::MYSQL_ATTR_SSL_CA] = '/etc/ssl/certs/ca-certificates.crt';
-        } elseif (file_exists('/etc/pki/tls/certs/ca-bundle.crt')) {
-            $options[PDO::MYSQL_ATTR_SSL_CA] = '/etc/pki/tls/certs/ca-bundle.crt';
-        }
-    }
-
     $pdo = new PDO($dsn, $user, $pass, $options);
+    $pdo->exec("SET client_encoding TO 'UTF8'");
 
     return $pdo;
 }
@@ -79,16 +93,20 @@ function getDbConnection(): PDO
 function initDb(): void
 {
     $pdo = getDbConnection();
-    $pdo->exec("
-        CREATE TABLE IF NOT EXISTS coffee_batches (
-            id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-            batch_code VARCHAR(30) NOT NULL UNIQUE,
-            coffee_origin VARCHAR(120) NOT NULL,
-            processing_method VARCHAR(80) NOT NULL,
-            inspection_date DATE NOT NULL,
-            quality_status VARCHAR(30) NOT NULL,
-            notes VARCHAR(1000) NOT NULL DEFAULT '',
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
-    ");
+    $exists = $pdo->query("SELECT to_regclass('public.coffee_batches')")->fetchColumn();
+
+    if ($exists === null) {
+        $pdo->exec("
+            CREATE TABLE IF NOT EXISTS coffee_batches (
+                id SERIAL PRIMARY KEY,
+                batch_code VARCHAR(30) NOT NULL UNIQUE,
+                coffee_origin VARCHAR(120) NOT NULL,
+                processing_method VARCHAR(80) NOT NULL,
+                inspection_date DATE NOT NULL,
+                quality_status VARCHAR(30) NOT NULL,
+                notes VARCHAR(1000) NOT NULL DEFAULT '',
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        ");
+    }
 }
