@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Unbleached Burlap Kraft Base -->
+    <linearGradient id="kraftBase" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ebe1d2"/>
+      <stop offset="52%" stop-color="#e3d5c1"/>
+      <stop offset="100%" stop-color="#d8c6ad"/>
+    </linearGradient>
+
+    <!-- Subtle Warm Vignette -->
+    <radialGradient id="edgeShade" cx="50%" cy="45%" r="68%">
+      <stop offset="55%" stop-color="#f5efe5" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#5a3b24" stop-opacity="0.14"/>
+    </radialGradient>
+
+    <!-- Fine Woven Burlap / Jute Crosshatch Pattern -->
+    <pattern id="burlapWeave" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M 0 4 H 16 M 0 12 H 16" stroke="#7d6247" stroke-width="0.6" opacity="0.10"/>
+      <path d="M 4 0 V 16 M 12 0 V 16" stroke="#5c442d" stroke-width="0.6" opacity="0.09"/>
+      <rect x="2" y="2" width="2" height="2" fill="#9c7e5d" opacity="0.06"/>
+      <rect x="10" y="10" width="2" height="2" fill="#4e3622" opacity="0.05"/>
+    </pattern>
+
+    <!-- Engraved Arabica Coffee Bean (Line-Art Botanical Study) -->
+    <g id="engravedBean" fill="none" stroke="#3b2618" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="0" cy="0" rx="28" ry="19" fill="#cbb598" fill-opacity="0.26" stroke-width="1.5"/>
+      <ellipse cx="0" cy="0" rx="24" ry="15.5" stroke-width="0.7" stroke-dasharray="18 6 24 5" opacity="0.65"/>
+      <path d="M -23 1 C -8 -7, 8 7, 23 -1" stroke-width="2"/>
+      <path d="M -21 3 C -7 -4, 7 9, 21 1" stroke-width="0.8" opacity="0.55"/>
+      <!-- Fine engraving hatching -->
+      <path d="M -14 -11 L -9 -7 M -6 -13 L -2 -8 M 4 -13 L 7 -9 M 12 -10 L 15 -7" stroke-width="0.7" opacity="0.45"/>
+      <path d="M -13 11 L -9 8 M -3 13 L 0 9 M 8 12 L 11 8" stroke-width="0.7" opacity="0.45"/>
+    </g>
+
+    <!-- Engraved Coffee Leaf (Coffea arabica) -->
+    <g id="engravedLeaf" fill="none" stroke="#2d5a3f" stroke-linecap="round">
+      <path d="M 0 0 C 24 -24, 68 -24, 96 0 C 68 24, 24 24, 0 0 Z" fill="#2d5a3f" fill-opacity="0.07" stroke-width="1.3"/>
+      <path d="M 0 0 Q 48 -1 93 0" stroke-width="1.2"/>
+      <path d="M 22 0 Q 32 -9 44 -11 M 40 0 Q 52 -10 64 -11 M 58 0 Q 68 -8 78 -7" stroke-width="0.8" opacity="0.7"/>
+      <path d="M 24 0 Q 34 9 46 11 M 42 0 Q 54 10 66 11 M 60 0 Q 70 8 79 7" stroke-width="0.8" opacity="0.7"/>
+    </g>
+
+    <!-- Engraved Coffee Cherry Cluster -->
+    <g id="cherryCluster" stroke="#5c2a1d" stroke-width="1.2">
+      <circle cx="0" cy="0" r="9.5" fill="#8f3b2e" fill-opacity="0.16"/>
+      <path d="M -3 -4 A 5 5 0 0 1 3 -5" fill="none" stroke-width="0.8" opacity="0.6"/>
+      <circle cx="14" cy="6" r="8.5" fill="#7c2f24" fill-opacity="0.14"/>
+      <circle cx="4" cy="14" r="8" fill="#a24c38" fill-opacity="0.14"/>
+    </g>
+  </defs>
+
+  <!-- Base Kraft + Burlap Texture -->
+  <rect width="1600" height="960" fill="url(#kraftBase)"/>
+  <rect width="1600" height="960" fill="url(#burlapWeave)"/>
+  <rect width="1600" height="960" fill="url(#edgeShade)"/>
+
+  <!-- Subtle Roaster Drum & Cupping Wheel Technical Rings -->
+  <g fill="none" stroke="#4a3120" opacity="0.09">
+    <circle cx="1420" cy="180" r="240" stroke-width="1"/>
+    <circle cx="1420" cy="180" r="196" stroke-width="0.8" stroke-dasharray="6 8"/>
+    <circle cx="1420" cy="180" r="144" stroke-width="1.2"/>
+    <circle cx="160" cy="820" r="260" stroke-width="1"/>
+    <circle cx="160" cy="820" r="210" stroke-width="0.8" stroke-dasharray="5 9"/>
+  </g>
+
+  <!-- Fine Botanical Engraving: Upper Right Branch -->
+  <g transform="translate(1210, 48) rotate(22)" opacity="0.52">
+    <path d="M 0 0 C 95 28, 195 14, 340 42" fill="none" stroke="#3b2618" stroke-width="2" stroke-linecap="round"/>
+    <use href="#engravedLeaf" transform="translate(46, 13) rotate(-36) scale(0.95)"/>
+    <use href="#engravedLeaf" transform="translate(110, 21) rotate(32) scale(1.05)"/>
+    <use href="#engravedLeaf" transform="translate(185, 25) rotate(-28) scale(1.0)"/>
+    <use href="#engravedLeaf" transform="translate(250, 32) rotate(25) scale(0.86)"/>
+    <use href="#cherryCluster" transform="translate(104, 22)"/>
+    <use href="#cherryCluster" transform="translate(192, 26) scale(0.9)"/>
+  </g>
+
+  <!-- Fine Botanical Engraving: Lower Left Branch -->
+  <g transform="translate(-20, 885) rotate(-24)" opacity="0.5">
+    <path d="M 0 0 C 120 -26, 230 -10, 370 -36" fill="none" stroke="#3b2618" stroke-width="2" stroke-linecap="round"/>
+    <use href="#engravedLeaf" transform="translate(55, -14) rotate(-30) scale(1.1)"/>
+    <use href="#engravedLeaf" transform="translate(132, -20) rotate(28) scale(1.0)"/>
+    <use href="#engravedLeaf" transform="translate(215, -22) rotate(-26) scale(0.95)"/>
+    <use href="#engravedLeaf" transform="translate(285, -28) rotate(24) scale(0.84)"/>
+    <use href="#cherryCluster" transform="translate(128, -22)"/>
+    <use href="#cherryCluster" transform="translate(226, -24) scale(0.88)"/>
+  </g>
+
+  <!-- Engraved Roasted Bean Studies (Quiet Margin Placement) -->
+  <g opacity="0.34">
+    <use href="#engravedBean" transform="translate(1485, 310) rotate(-32) scale(1.15)"/>
+    <use href="#engravedBean" transform="translate(1522, 372) rotate(24) scale(0.92)"/>
+    <use href="#engravedBean" transform="translate(1445, 392) rotate(68) scale(0.84)"/>
+    <use href="#engravedBean" transform="translate(1490, 835) rotate(28) scale(1.22)"/>
+    <use href="#engravedBean" transform="translate(1412, 875) rotate(-42) scale(0.96)"/>
+    <use href="#engravedBean" transform="translate(1538, 765) rotate(-18) scale(0.88)"/>
+    <use href="#engravedBean" transform="translate(78, 175) rotate(34) scale(1.05)"/>
+    <use href="#engravedBean" transform="translate(128, 224) rotate(-28) scale(0.85)"/>
+    <use href="#engravedBean" transform="translate(88, 695) rotate(-44) scale(1.12)"/>
+    <use href="#engravedBean" transform="translate(146, 742) rotate(18) scale(0.9)"/>
+  </g>
+</svg>

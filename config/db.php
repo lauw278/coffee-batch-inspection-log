@@ -104,9 +104,27 @@ function initDb(): void
                 processing_method VARCHAR(80) NOT NULL,
                 inspection_date DATE NOT NULL,
                 quality_status VARCHAR(30) NOT NULL,
+                moisture_content NUMERIC(4,2) DEFAULT NULL,
+                water_activity NUMERIC(4,3) DEFAULT NULL,
+                primary_defects INTEGER DEFAULT NULL,
+                secondary_defects INTEGER DEFAULT NULL,
+                screen_size VARCHAR(20) NOT NULL DEFAULT '',
+                cupping_score NUMERIC(5,2) DEFAULT NULL,
+                sca_grade VARCHAR(40) NOT NULL DEFAULT '',
                 notes VARCHAR(1000) NOT NULL DEFAULT '',
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
+        ");
+    } else {
+        $pdo->exec("
+            ALTER TABLE coffee_batches
+                ADD COLUMN IF NOT EXISTS moisture_content NUMERIC(4,2) DEFAULT NULL,
+                ADD COLUMN IF NOT EXISTS water_activity NUMERIC(4,3) DEFAULT NULL,
+                ADD COLUMN IF NOT EXISTS primary_defects INTEGER DEFAULT NULL,
+                ADD COLUMN IF NOT EXISTS secondary_defects INTEGER DEFAULT NULL,
+                ADD COLUMN IF NOT EXISTS screen_size VARCHAR(20) NOT NULL DEFAULT '',
+                ADD COLUMN IF NOT EXISTS cupping_score NUMERIC(5,2) DEFAULT NULL,
+                ADD COLUMN IF NOT EXISTS sca_grade VARCHAR(40) NOT NULL DEFAULT ''
         ");
     }
 }

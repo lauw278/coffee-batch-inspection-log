@@ -6,20 +6,24 @@ $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 $path = rtrim($path, '/') ?: '/';
 
-if (PHP_SAPI === 'cli-server') {
-    $staticFile = $rootDir . '/public' . $path;
-    if ($path !== '/' && is_file($staticFile)) {
-        $ext = pathinfo($staticFile, PATHINFO_EXTENSION);
+if ($method === 'GET' && str_starts_with($path, '/assets/')) {
+    $publicDir = realpath($rootDir . '/public');
+    $staticFile = realpath($rootDir . '/public' . $path);
+    if ($publicDir !== false && $staticFile !== false && str_starts_with($staticFile, $publicDir) && is_file($staticFile)) {
+        $ext = strtolower(pathinfo($staticFile, PATHINFO_EXTENSION));
         $mimeTypes = [
             'css' => 'text/css; charset=utf-8',
             'js' => 'application/javascript; charset=utf-8',
             'png' => 'image/png',
             'jpg' => 'image/jpeg',
+            'jpeg' => 'image/jpeg',
             'svg' => 'image/svg+xml',
+            'ico' => 'image/x-icon',
         ];
         if (isset($mimeTypes[$ext])) {
             header('Content-Type: ' . $mimeTypes[$ext]);
         }
+        header('Cache-Control: public, max-age=300');
         readfile($staticFile);
         exit;
     }
@@ -65,6 +69,11 @@ if ($method === 'GET' && $path === '/api/quality-monitoring') {
 
 if ($method === 'POST' && $path === '/api/batches') {
     BatchController::create();
+}
+
+if ($method === 'GET' && preg_match('#^/api/batches/code/(.+)$#', $path, $matches)) {
+    $batchCode = urldecode($matches[1]);
+    BatchController::getByCode($batchCode);
 }
 
 if (preg_match('#^/api/batches/(\d+)$#', $path, $matches)) {
