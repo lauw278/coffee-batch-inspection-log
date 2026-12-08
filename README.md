@@ -7,7 +7,7 @@
 [![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-316192?logo=postgresql)](https://www.postgresql.org/)
 [![Docker](https://img.shields.io/badge/Containerization-Docker-2496ED?logo=docker)](https://www.docker.com/)
 
-**Live Website:** https://coffee-batch-inspection-log-git-version-2-coffeebatchlauw.vercel.app/
+**Live Website:** [https://coffee-batch-inspection-log-git-version-2-coffeebatchlauw.vercel.app/](https://coffee-batch-inspection-log-git-version-2-coffeebatchlauw.vercel.app/)
 
 **GitHub Repository:** https://github.com/lauw278/coffee-batch-inspection-log
 
