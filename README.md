@@ -70,6 +70,9 @@ The application is intended to support a more organized inspection workflow. Eac
 
 <img width="1914" height="882" alt="image" src="https://github.com/user-attachments/assets/10f7e5cc-d27f-4187-b980-e893b99869f8" />
 
+<img width="1790" height="803" alt="image" src="https://github.com/user-attachments/assets/f1a6cf5b-6df9-4425-a258-09effb6f7bbb" />
+
+
 ### Dashboard
 
 ![Coffee batch dashboard](https://github.com/user-attachments/assets/e8fc6ad1-f80e-4fc4-bbf7-225cbafc1501)
