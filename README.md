@@ -62,7 +62,13 @@ The application is intended to support a more organized inspection workflow. Eac
 
 ### Batch Records
 
-![Coffee batch records](https://github.com/user-attachments/assets/4f074c4f-97dc-4800-97e1-880d15ce018e)
+<img width="1900" height="920" alt="Screenshot 2026-12-09 095538" src="https://github.com/user-attachments/assets/28cc2f0b-683d-420f-80c7-c7e9bf1d147a" />
+
+<img width="1911" height="883" alt="Screenshot 2026-12-09 095640" src="https://github.com/user-attachments/assets/2c5ea803-ec5b-42c5-a667-2e671174c855" />
+
+<img width="1917" height="937" alt="Screenshot 2026-12-09 095603" src="https://github.com/user-attachments/assets/4cca60b1-779e-423b-acab-ea4a07bb7af2" />
+
+<img width="1914" height="882" alt="image" src="https://github.com/user-attachments/assets/10f7e5cc-d27f-4187-b980-e893b99869f8" />
 
 ### Dashboard
 
