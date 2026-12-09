@@ -1,10 +1,46 @@
 import os
+import hmac
 from datetime import date
 
 import psycopg
-from flask import Flask, jsonify, request, render_template, redirect, url_for\nfrom auth import auth_config_ready, current_user, issue_auth_cookie, clear_auth_cookie
+from flask import Flask, jsonify, request, render_template, redirect, url_for
+from auth import auth_config_ready, current_user, issue_auth_cookie, clear_auth_cookie
 
 app = Flask(__name__)
+
+@app.before_request
+def protect_application():
+    if request.endpoint == "static" or request.path in {"/login", "/logout", "/health"}:
+        return None
+    if current_user() is not None:
+        return None
+    if request.path.startswith("/api/"):
+        return jsonify({"error": "Authentication required"}), 401
+    return redirect(url_for("login"))
+
+@app.get("/login")
+def login():
+    if current_user() is not None:
+        return redirect(url_for("index"))
+    if not auth_config_ready():
+        return "Authentication is not configured. Set AUTH_USERNAME, AUTH_PASSWORD, and AUTH_SESSION_SECRET.", 503
+    return render_template("login.html", login_error=request.args.get("error", ""))
+
+@app.post("/login")
+def login_submit():
+    if not auth_config_ready():
+        return "Authentication is not configured.", 503
+    username = request.form.get("username", "")
+    password = request.form.get("password", "")
+    if not (hmac.compare_digest(os.environ["AUTH_USERNAME"], username)
+            and hmac.compare_digest(os.environ["AUTH_PASSWORD"], password)):
+        return redirect(url_for("login", error="Incorrect username or password."), code=303)
+    return issue_auth_cookie(redirect(url_for("index")), username)
+
+@app.post("/logout")
+def logout():
+    return clear_auth_cookie(redirect(url_for("login")))
+
 @app.get("/")
 def index():
     return render_template("docker_index.html")
