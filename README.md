@@ -74,9 +74,6 @@ The application is intended to support a more organized inspection workflow. Eac
 
 
 
-### Quality Monitoring
-
-![Coffee quality monitoring](https://github.com/user-attachments/assets/435f4274-339f-4917-89e4-2cc331dff5eb)
 
 ## Technology Stack
 
