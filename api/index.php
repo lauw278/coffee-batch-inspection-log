@@ -29,10 +29,14 @@ if ($method === 'GET' && str_starts_with($path, '/assets/')) {
     }
 }
 
-require_once $rootDir . '/config/db.php';
+require_once $rootDir . '/config/auth.php';\nrequire_once $rootDir . '/config/db.php';
 require_once $rootDir . '/controllers/BatchController.php';
 
 if ($method === 'GET' && $path === '/') {
+    if (authCurrentUser() === null) {
+        header('Location: /login', true, 302);
+        exit;
+    }
     $htmlFile = $rootDir . '/templates/index.html';
     if (!file_exists($htmlFile)) {
         http_response_code(404);
@@ -44,7 +48,44 @@ if ($method === 'GET' && $path === '/') {
     exit;
 }
 
-if ($method === 'GET' && $path === '/health') {
+if ($path === '/login' && $method === 'GET') {
+    if (authCurrentUser() !== null) {
+        header('Location: /', true, 302);
+        exit;
+    }
+    if (!authConfigReady()) {
+        http_response_code(503);
+        echo 'Authentication is not configured. Set AUTH_USERNAME, AUTH_PASSWORD, and AUTH_SESSION_SECRET.';
+        exit;
+    }
+    header('Content-Type: text/html; charset=utf-8');
+    readfile($rootDir . '/templates/login.html');
+    exit;
+}
+
+if ($path === '/login' && $method === 'POST') {
+    if (!authConfigReady()) {
+        http_response_code(503);
+        exit('Authentication is not configured.');
+    }
+    $username = (string) ($_POST['username'] ?? '');
+    $password = (string) ($_POST['password'] ?? '');
+    if (!hash_equals((string) getenv('AUTH_USERNAME'), $username)
+        || !hash_equals((string) getenv('AUTH_PASSWORD'), $password)) {
+        header('Location: /login?error=' . rawurlencode('Incorrect username or password.'), true, 303);
+        exit;
+    }
+    authSetCookie(authTokenFor($username), time() + 28800);
+    header('Location: /', true, 303);
+    exit;
+}
+
+if ($path === '/logout' && $method === 'POST') {
+    authSetCookie('', time() - 3600);
+    header('Location: /login', true, 303);
+    exit;
+}
+\nif ($method === 'GET' && $path === '/health') {
     BatchController::health();
 }
 
