@@ -93,6 +93,8 @@ if ($method === 'GET' && $path === '/health') {
     BatchController::health();
 }
 
+authRequireJson();
+
 try {
     initDb();
 } catch (Throwable $e) {
