@@ -1,12 +1,11 @@
 import base64
+import binascii
 import hashlib
 import hmac
 import json
 import os
 import time
-from functools import wraps
-
-from flask import jsonify, redirect, request, make_response
+from flask import request
 
 COOKIE_NAME = "coffee_auth"
 COOKIE_MAX_AGE = 8 * 60 * 60
@@ -48,7 +47,7 @@ def current_user():
         if not hmac.compare_digest(os.environ["AUTH_USERNAME"], username):
             return None
         return username
-    except (ValueError, TypeError, KeyError, json.JSONDecodeError):
+    except (ValueError, TypeError, KeyError, json.JSONDecodeError, binascii.Error):
         return None
 
 
