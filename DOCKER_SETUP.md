@@ -7,6 +7,12 @@ This is the local Docker-based companion setup for the Coffee Batch Inspection L
 - Docker Desktop
 - Git
 
+## Configure administrator login
+
+Copy `.env.example` to `.env` in the repository root. Set `AUTH_USERNAME`, `AUTH_PASSWORD`, and `AUTH_SESSION_SECRET` to your chosen values. Use the same administrator username and password in the Vercel environment variables. Keep `.env` private; it is ignored by Git.
+
+`AUTH_SESSION_SECRET` must be a long random secret (at least 32 characters). Do not commit real credentials.
+
 ## Start the containers
 
 From the repository root:
