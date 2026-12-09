@@ -5,7 +5,10 @@ services:
     ports:
       - "5001:5000"
     environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER:-coffee_user}:${POSTGRES_PASSWORD:-coffee_password}@db:5432/${POSTGRES_DB:-coffee_db}\n      AUTH_USERNAME: ${AUTH_USERNAME:?Set AUTH_USERNAME in .env}\n      AUTH_PASSWORD: ${AUTH_PASSWORD:?Set AUTH_PASSWORD in .env}\n      AUTH_SESSION_SECRET: ${AUTH_SESSION_SECRET:?Set AUTH_SESSION_SECRET in .env}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-coffee_user}:${POSTGRES_PASSWORD:-coffee_password}@db:5432/${POSTGRES_DB:-coffee_db}
+      AUTH_USERNAME: ${AUTH_USERNAME:?Set AUTH_USERNAME in .env}
+      AUTH_PASSWORD: ${AUTH_PASSWORD:?Set AUTH_PASSWORD in .env}
+      AUTH_SESSION_SECRET: ${AUTH_SESSION_SECRET:?Set AUTH_SESSION_SECRET in .env}
     depends_on:
       db:
         condition: service_healthy
