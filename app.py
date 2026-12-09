@@ -7,7 +7,7 @@ from flask import Flask, jsonify, request, render_template
 app = Flask(__name__)
 @app.get("/")
 def index():
-    return render_template("index.html")
+    return render_template("docker_index.html")
 # Read the database connection from environment variables
 DATABASE_URL = os.environ.get("DATABASE_URL")
 
