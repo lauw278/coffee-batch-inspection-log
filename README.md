@@ -1,119 +1,149 @@
-# Coffee Quality Intelligence
-## Coffee Batch Inspection Log & Quality Monitoring System
+# Coffee Batch Inspection Log
+
+A web-based application for recording, managing, and monitoring coffee batch inspection results. The project is designed to help coffee businesses organize batch information and quality measurements in one place.
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?logo=vercel)](https://coffee-batch-inspection-log-git-version-2-coffeebatchlauw.vercel.app/)
-[![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)](https://www.python.org/)
-[![Flask](https://img.shields.io/badge/Backend-Flask-lightgrey?logo=flask)](https://flask.palletsprojects.com/)
-[![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-316192?logo=postgresql)](https://www.postgresql.org/)
-[![Docker](https://img.shields.io/badge/Containerization-Docker-2496ED?logo=docker)](https://www.docker.com/)
+[![PHP](https://img.shields.io/badge/Backend-PHP-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Neon](https://img.shields.io/badge/Hosted%20Database-Neon-00E599)](https://neon.tech/)
+[![Vercel](https://img.shields.io/badge/Deployment-Vercel-black?logo=vercel)](https://vercel.com/)
 
-**Live Website:** [https://coffee-batch-inspection-log-git-version-2-coffeebatchlauw.vercel.app/](https://coffee-batch-inspection-log-git-version-2-coffeebatchlauw.vercel.app/)
+**Live application:** [Coffee Batch Inspection Log](https://coffee-batch-inspection-log-git-version-2-coffeebatchlauw.vercel.app/)
 
-**GitHub Repository:** https://github.com/lauw278/coffee-batch-inspection-log
+**Repository:** [lauw278/coffee-batch-inspection-log](https://github.com/lauw278/coffee-batch-inspection-log)
 
+**Development branch:** `version-2`
 
+---
 
-## 1. Project Overview
+## Contents
 
-Coffee Quality Intelligence is a web-based coffee batch inspection and quality monitoring application designed to organize coffee inspection records and provide structured visibility into coffee quality performance.
+- [Project Overview](#project-overview)
+- [Objectives](#objectives)
+- [Key Features](#key-features)
+- [Screenshots](#screenshots)
+- [Technology Stack](#technology-stack)
+- [System Architecture](#system-architecture)
+- [Database Design](#database-design)
+- [API Endpoints](#api-endpoints)
+- [Getting Started](#getting-started)
+- [Deployment Configuration](#deployment-configuration)
+- [Branding Direction](#branding-direction)
+- [Possible Future Improvements](#possible-future-improvements)
 
-The application provides a centralized platform for recording coffee batch information, tracking inspection outcomes, and monitoring quality-related data through a dashboard.
+## Project Overview
 
-The project demonstrates the integration of backend development, relational database management, frontend development, containerization, and cloud deployment.
-<img width="1883" height="855" alt="batch-records-v2 png" src="https://github.com/user-attachments/assets/4f074c4f-97dc-4800-97e1-880d15ce018e" />
+Coffee Batch Inspection Log is a web application for keeping structured records of coffee batches and their inspection results. It provides a central place to create, view, update, and delete batch records, while also presenting quality-related summaries.
 
-## Project Documentation
+The application is intended to support a more organized inspection workflow. Each record can contain information about the coffee's origin and processing method, inspection date, quality status, physical measurements, defect counts, screen size, cupping score, SCA grade, and additional notes.
 
-For a detailed explanation of the development process, system architecture, database design, backend implementation, Docker configuration, cloud deployment, and testing, please read the technical article below:
+## Objectives
 
-**Technical Article:** [Building a Coffee Batch Inspection and Quality Monitoring System with Flask, PostgreSQL, Docker, and Vercel](https://dev.to/matthew_yosea_46eed95200e/designing-a-coffee-batch-inspection-log-with-flaskpostgresqland-docker-12od)
-## 2. Key Features
+1. Digitize coffee batch inspection records.
+2. Keep batch and inspection information in a structured relational database.
+3. Make it easier to review and update stored batch records.
+4. Classify inspection outcomes using clear quality statuses.
+5. Present summary information through analytics and quality-monitoring endpoints.
+6. Demonstrate the integration of a PHP web application with PostgreSQL and cloud deployment services.
 
-- **Batch Inspection Management:** Record and manage coffee batch inspection information.
-- **Coffee Origin Tracking:** Organize batches according to their coffee origins.
-- **Processing Method Tracking:** Record processing methods such as Washed, Natural, and Honey.
-- **Quality Status Classification:** Categorize inspection results into Passed, Needs Review, and Failed.
-- **Quality Monitoring Dashboard:** Present quality-related information through dashboard visualizations.
-- **Inspection Analytics:** Provide analytical information about quality distribution, inspection performance, and trends.
-- **REST API Integration:** Retrieve batch records and analytical information through backend API endpoints.
-- **Persistent Database:** Store inspection records using PostgreSQL.
-- **Cloud Deployment:** Make the application accessible through a publicly available HTTPS deployment.
-<img width="1905" height="930" alt="dashboard-v2 png" src="https://github.com/user-attachments/assets/e8fc6ad1-f80e-4fc4-bbf7-225cbafc1501" />
+## Key Features
 
-## 3. Technology Stack
+- **Batch record management:** Create, view, update, and delete coffee batch records.
+- **Batch identification:** Assign each batch a unique batch code.
+- **Coffee origin and processing details:** Store origin and processing-method information.
+- **Inspection measurements:** Record moisture content, water activity, primary and secondary defects, screen size, and cupping score.
+- **Quality classification:** Record a status of `Passed`, `Needs Review`, or `Failed`.
+- **Additional inspection notes:** Store SCA grade and written observations.
+- **Analytics:** Retrieve summary information about stored inspection records.
+- **Quality monitoring:** Retrieve quality-monitoring information through a dedicated API endpoint.
+- **Database initialization:** The application initializes the `coffee_batches` table and adds supported columns when the database connection is available.
 
-| Component | Technology |
-|---|---|
-| Frontend | HTML5, CSS3, JavaScript |
-| Backend | Python 3.12, Flask |
-| Database | PostgreSQL 16 |
-| Containerization | Docker |
-| Container Orchestration | Docker Compose |
-| Deployment Platform | Vercel |
-| Hosted Database | PostgreSQL-compatible cloud database |
-| Version Control | Git and GitHub |
-<img width="1582" height="847" alt="quality-monitoring-v2 png" src="https://github.com/user-attachments/assets/435f4274-339f-4917-89e4-2cc331dff5eb" />
+## Screenshots
 
-## 4. System Architecture
+### Batch Records
 
-The application follows a web application architecture consisting of three main layers:
+![Coffee batch records](https://github.com/user-attachments/assets/4f074c4f-97dc-4800-97e1-880d15ce018e)
 
-**Frontend Layer**
-- HTML, CSS, and JavaScript.
-- User interface for managing inspection records.
-- Dashboard for presenting quality monitoring information.
+### Dashboard
 
-**Backend Layer**
-- Python and Flask.
-- Handles application routes and business logic.
-- Provides REST API endpoints.
-- Processes database requests.
+![Coffee batch dashboard](https://github.com/user-attachments/assets/e8fc6ad1-f80e-4fc4-bbf7-225cbafc1501)
 
-**Database Layer**
-- PostgreSQL.
-- Stores coffee batch inspection records.
-- Maintains structured inspection information.
+### Quality Monitoring
 
-The application can run locally through Docker Compose and is also deployed through Vercel with a hosted PostgreSQL database.
+![Coffee quality monitoring](https://github.com/user-attachments/assets/435f4274-339f-4917-89e4-2cc331dff5eb)
 
-## 5. Database Structure
+## Technology Stack
 
-The primary database table is `coffee_batches`.
+| Component | Technology | Purpose |
+|---|---|---|
+| Frontend | HTML5, CSS3, JavaScript | User interface and browser-side interactions |
+| Backend | PHP | Application routing and server-side logic |
+| Database access | PDO | Connects PHP to PostgreSQL |
+| Database | PostgreSQL | Stores coffee batch and inspection records |
+| Hosted database | Neon | Managed cloud PostgreSQL database |
+| Application hosting | Vercel | Hosts the web application |
+| Version control | Git and GitHub | Source-code management |
+
+## System Architecture
+
+The application uses a simple web-and-database architecture:
+
+1. **User interface:** Users access the application through a web browser.
+2. **PHP application:** The PHP entry point receives requests, routes them to the appropriate controller methods, and returns HTML or JSON responses.
+3. **Database connection:** PHP uses PDO with the PostgreSQL driver to communicate with the database.
+4. **Cloud services:** Vercel hosts the application, while Neon provides the PostgreSQL database.
+
+The database connection is configured through the `DATABASE_URL` environment variable. Separate `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`, and `DB_SSL` variables are also supported for configurations that do not use a connection URL.
+
+## Database Design
+
+The main table is named `coffee_batches`. It stores the following fields:
 
 | Field | Description |
 |---|---|
-| batch_code | Unique coffee batch identifier |
-| coffee_origin | Origin of the coffee |
-| processing_method | Coffee processing method |
-| inspection_date | Date of inspection |
-| quality_status | Inspection result |
-| notes | Additional inspection observations |
-| created_at | Record creation timestamp |
+| `id` | Primary key for the record |
+| `batch_code` | Unique identifier for a coffee batch |
+| `coffee_origin` | Origin of the coffee |
+| `processing_method` | Coffee processing method |
+| `inspection_date` | Date of inspection |
+| `quality_status` | `Passed`, `Needs Review`, or `Failed` |
+| `moisture_content` | Recorded moisture content |
+| `water_activity` | Recorded water activity |
+| `primary_defects` | Number of primary defects |
+| `secondary_defects` | Number of secondary defects |
+| `screen_size` | Recorded screen size |
+| `cupping_score` | Recorded cupping score |
+| `sca_grade` | SCA grade information |
+| `notes` | Additional inspection notes |
+| `created_at` | Record creation timestamp |
 
-Supported quality statuses:
-- Passed
-- Needs Review
-- Failed
+The application creates the table if it does not exist and includes supported column additions for an existing table.
 
-## 6. API Endpoints
+## API Endpoints
 
-| Endpoint | Method | Purpose |
+The PHP application exposes the following routes:
+
+| Method | Endpoint | Description |
 |---|---|---|
-| `/health` | GET | Application and database health check |
-| `/api/batches` | GET | Retrieve coffee inspection records |
-| `/api/analytics` | GET | Retrieve quality analytics |
-| `/api/quality-monitoring` | GET | Retrieve quality monitoring information |
+| `GET` | `/` | Serves the application page |
+| `GET` | `/health` | Checks application and database health |
+| `GET` | `/api/batches` | Retrieves all batch records |
+| `POST` | `/api/batches` | Creates a batch record |
+| `GET` | `/api/batches/code/{code}` | Retrieves a batch by its batch code |
+| `PUT` | `/api/batches/{id}` | Updates a batch record |
+| `DELETE` | `/api/batches/{id}` | Deletes a batch record |
+| `GET` | `/api/analytics` | Retrieves inspection analytics |
+| `GET` | `/api/quality-monitoring` | Retrieves quality-monitoring information |
 
-## 7. Local Installation
+## Getting Started
 
 ### Prerequisites
 
-- Python 3.12
-- Docker Desktop
-- Docker Compose
+- PHP with the PDO and PostgreSQL (`pdo_pgsql`) extensions enabled
+- A PostgreSQL database
 - Git
 
-### Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/lauw278/coffee-batch-inspection-log.git
@@ -121,82 +151,89 @@ cd coffee-batch-inspection-log
 git checkout version-2
 ```
 
-### Configure Environment Variables
+### 2. Configure the database connection
 
-Create your local environment configuration using `.env.example` as a reference.
+Use `.env.example` as a reference for the required configuration:
 
-Configure the PostgreSQL database connection using `DATABASE_URL`.
-
-Do not commit real database credentials or secret environment variables to GitHub.
-
-### Run with Docker Compose
-
-```bash
-docker compose up -d --build
+```env
+DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/DATABASE?sslmode=require
 ```
 
-### Access the Application
+Alternatively, configure the individual `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`, and `DB_SSL` environment variables.
+
+Set these values in your local environment or hosting provider. The application reads environment variables; do not assume that a local `.env` file is loaded automatically.
+
+**Security:** Never commit real database credentials, passwords, or secret environment variables to GitHub.
+
+### 3. Start the local PHP development server
+
+From the repository root, run:
+
+```bash
+php -S localhost:8000 api/index.php
+```
+
+Then open [http://localhost:8000](http://localhost:8000) in your browser.
+
+Make sure the PostgreSQL database is running and the database environment variables are configured before testing database-backed features.
+
+### 4. Check the application health
 
 Open:
 
-http://localhost:5001
-
-### Verify Application Health
-
-```bash
-curl http://localhost:5001/health
+```text
+http://localhost:8000/health
 ```
 
-## 8. Cloud Deployment
+The health endpoint can be used to check whether the application can reach its database.
 
-The application is deployed through Vercel and uses a hosted PostgreSQL database.
+## Deployment Configuration
 
-**Production-style public demo:**
+The intended cloud deployment uses:
 
-https://coffee-batch-inspection-log-git-version-2-coffeebatchlauw.vercel.app/
+| Service | Responsibility |
+|---|---|
+| Vercel | Application hosting |
+| Neon | Managed PostgreSQL database |
 
-The deployment demonstrates:
-- Public HTTPS accessibility.
-- Cloud-hosted application execution.
-- Hosted PostgreSQL connectivity.
-- Environment-based database configuration.
-- GitHub-integrated deployment workflow.
+Configure the Neon PostgreSQL connection string as the `DATABASE_URL` environment variable in the matching Vercel project. Keep the value private and redeploy after changing environment variables.
 
-## 9. Project Objectives
+**Deployment URL:** [Open the application](https://coffee-batch-inspection-log-git-version-2-coffeebatchlauw.vercel.app/)
 
-This project was developed to demonstrate practical knowledge and implementation of:
+A deployment URL being accessible does not by itself confirm that database operations are working. Use the `/health` endpoint and test creating and retrieving a batch to verify the full application-to-database connection.
 
-1. Full-stack web application development.
-2. Backend API development using Python Flask.
-3. Relational database design and integration.
-4. Containerization using Docker.
-5. Application deployment using cloud infrastructure.
-6. Quality data monitoring and analytics.
-7. Version control and software project documentation.
+## Branding Direction
 
-## 10. Future Improvements
+A proposed visual identity for a coffee-shop presentation concept is inspired by Chinese Southeast Asian neighbourhood coffee shops (kopitiam / kedai kopi), rather than a contemporary Chinese tea house.
 
-Potential future development includes:
+Suggested creative direction:
 
-- Coffee defect classification using computer vision.
-- Automated coffee quality assessment.
-- Image-based inspection and ripeness detection.
-- Advanced quality analytics and reporting.
-- Exportable inspection reports.
-- More comprehensive monitoring and data visualization.
+- **Atmosphere:** Nostalgic, welcoming, and familiar, inspired by traditional Chinese-Indonesian and Southeast Asian coffee-shop interiors.
+- **Palette:** Warm cream, deep red, dark coffee brown, and aged wood.
+- **Visual elements:** Traditional signboards, red lanterns, wooden furniture, floral porcelain cups, and classic kopi menu typography.
+- **Bilingual identity:** Chinese characters paired with clear English or Indonesian wording.
+- **Concept name explored:** `Jing Coffee (景咖啡)`.
 
-## 11. Project Information
+This is a branding direction explored for the presentation and is not a claim that a separate café brand or all of these visual elements have already been implemented in the application interface.
 
-**Project Name:** Coffee Quality Intelligence – Coffee Batch Inspection Log
+## Possible Future Improvements
 
-**Repository Owner:** lauw278
+- Export inspection records and reports.
+- Add more advanced filtering and search.
+- Improve analytics and historical trend visualizations.
+- Add image attachments for inspection evidence.
+- Explore computer-vision-assisted coffee defect classification.
+- Add role-based access control if user accounts become part of the project requirements.
 
-**Development Branch:** version-2
+## Project Information
 
-**Repository:** https://github.com/lauw278/coffee-batch-inspection-log
-
-**Live Application:** https://coffee-batch-inspection-log-git-version-2-coffeebatchlauw.vercel.app/
+- **Project:** Coffee Batch Inspection Log
+- **Repository owner:** `lauw278`
+- **Repository:** [github.com/lauw278/coffee-batch-inspection-log](https://github.com/lauw278/coffee-batch-inspection-log)
+- **Development branch:** `version-2`
+- **Application hosting:** Vercel
+- **Database:** PostgreSQL on Neon
 
 ---
 
-*Developed as a practical full-stack software engineering project focused on coffee batch inspection, quality monitoring, database integration, and cloud deployment.*
+*Developed as an application-development project focused on coffee batch record management, inspection data, relational database integration, and cloud deployment.*
