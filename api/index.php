@@ -29,7 +29,8 @@ if ($method === 'GET' && str_starts_with($path, '/assets/')) {
     }
 }
 
-require_once $rootDir . '/config/auth.php';\nrequire_once $rootDir . '/config/db.php';
+require_once $rootDir . '/config/auth.php';
+require_once $rootDir . '/config/db.php';
 require_once $rootDir . '/controllers/BatchController.php';
 
 if ($method === 'GET' && $path === '/') {
@@ -59,7 +60,9 @@ if ($path === '/login' && $method === 'GET') {
         exit;
     }
     header('Content-Type: text/html; charset=utf-8');
-    readfile($rootDir . '/templates/login.html');
+    $loginHtml = file_get_contents($rootDir . '/templates/login.html');
+    echo str_replace('__LOGIN_ERROR__', htmlspecialchars((string) ($_GET['error'] ?? ''), ENT_QUOTES, 'UTF-8'), $loginHtml);
+
     exit;
 }
 
@@ -85,7 +88,8 @@ if ($path === '/logout' && $method === 'POST') {
     header('Location: /login', true, 303);
     exit;
 }
-\nif ($method === 'GET' && $path === '/health') {
+
+if ($method === 'GET' && $path === '/health') {
     BatchController::health();
 }
 
